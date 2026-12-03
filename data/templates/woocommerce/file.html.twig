@@ -20,7 +20,7 @@
         {% if project.settings.shouldIncludeSource %}
             <h3 class="phpdocumentor-elements__header" id="source-code">
                 Source code
-                <a href="#source-code" class="headerlink"><i class="fas fa-link"></i></a>
+                <a href="{{ destinationPath|trim('/', 'left') }}#source-code" class="headerlink"><i class="fas fa-link"></i></a>
             </h3>
             <pre id="source-view" tabindex="-1" class="language-php line-numbers linkable-line-numbers"><code>{{ node.source|raw|escape }}</code></pre>
         {% endif %}

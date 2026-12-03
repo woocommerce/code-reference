@@ -65,7 +65,7 @@ class HookDocsGenerator
         $url = str_replace(['_', '/'], '-', $url);
         $url = strtolower($url);
 
-        return '../files/' . $url;
+        return 'files/' . $url;
     }
 
     /**
@@ -76,7 +76,7 @@ class HookDocsGenerator
      */
     protected static function getFileLink(array $file): string
     {
-        return '<a href="../files/' . self::getFileURL($file) . '">' . basename($file['path']) . '</a>';
+        return '<a href="' . self::getFileURL($file) . '">' . basename($file['path']) . '</a>';
     }
 
     /**
@@ -242,7 +242,7 @@ class HookDocsGenerator
 
         $index = [];
         foreach ($files_to_scan as $heading => $files) {
-            $index[] = '<a href="#hooks-' . str_replace(' ', '-', strtolower($heading)) . '">' . $heading . '</a>';
+            $index[] = '<a href="hooks/hooks.html#hooks-' . str_replace(' ', '-', strtolower($heading)) . '">' . $heading . '</a>';
         }
 
         $output .= '<p>' . implode(', ', $index) . '</p>';
@@ -290,7 +290,7 @@ class HookDocsGenerator
                     $output .= 'fqsen: "' . $name . '",';
                     $output .= 'name: "' . $hook . '",';
                     $output .= 'summary: "' . $summary . '",';
-                    $output .= 'url: "' . str_replace('../', 'https://woocommerce.github.io/code-reference/', self::getFileURL($file)) . '"';
+                    $output .= 'url: "https://woocommerce.github.io/code-reference/' . self::getFileURL($file) . '"';
                     $output .= '}';
                 }
             }
